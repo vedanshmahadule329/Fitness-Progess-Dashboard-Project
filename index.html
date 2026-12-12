@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <h2>FitTrack<span>.</span></h2>
+
+            <nav>
+                <a href="#overview">▦ Overview</a>
+                <a href="#activity">◷ Activity</a>
+                <a href="#goals">◎ Goals</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <h3>Stay Consistent!</h3>
+                <p>Small steps create big results.</p>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <header>
+                <div>
+                    <p class="subtitle">YOUR PERSONAL SPACE</p>
+                    <h1>Fitness Overview</h1>
+                </div>
+
+                <button id="openForm">+ Log Workout</button>
+            </header>
+
+            <section class="welcome" id="overview">
+                <div>
+                    <p>YOUR JOURNEY, YOUR PACE</p>
+                    <h2>You're building something great.</h2>
+                    <span>Every rep counts. Keep moving forward!</span>
+                </div>
+
+                <div class="streak">
+                    🔥 <strong id="streak">0 day streak</strong>
+                </div>
+            </section>
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <p>Total Workouts</p>
+                    <h2 id="totalWorkouts">0</h2>
+                    <small>Logged sessions</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Active Minutes</p>
+                    <h2 id="totalMinutes">0</h2>
+                    <small>Total workout time</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Calories Burned</p>
+                    <h2 id="totalCalories">0</h2>
+                    <small>Estimated calories</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Weekly Goal</p>
+                    <h2 id="goalProgress">0%</h2>
+                    <small>Goal completed</small>
+                </div>
+
+            </section>
+
+            <section class="dashboard-grid">
+
+                <div class="card" id="activity">
+                    <h3>Activity This Week</h3>
+                    <p id="weekMinutes">0 Minutes This Week</p>
+                    <div class="chart" id="weeklyChart"></div>
+                </div>
+
+                <div class="card" id="goals">
+                    <h3>Weekly Target</h3>
+
+                    <div class="progress-circle" id="goalRing">
+                        <h2 id="ringPercent">0%</h2>
+                    </div>
+
+                    <p id="goalMessage">Your next great week starts now.</p>
+
+                    <p>Weekly Target:
+                        <strong id="goalTargetText">4 Sessions</strong>
+                    </p>
+
+                    <button id="editGoal">Edit Weekly Goal</button>
+                </div>
+
+            </section>
+
+            <section class="card recent">
+                <h3>Recent Workouts</h3>
+
+                <div id="workoutList"></div>
+
+                <div id="emptyState">
+                    <h3>No Workouts Yet!</h3>
+                    <p>Add your first workout to track your progress.</p>
+                </div>
+            </section>
+
+            <footer>
+                FITTRACK © 2026 | Made for Progress
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Workout Form -->
+
+    <div class="modal" id="workoutModal">
+
+        <div class="modal-content">
+
+            <span class="close" id="closeForm">&times;</span>
+
+            <h2>Log New Workout</h2>
+
+            <form id="workoutForm">
+
+                <label>Workout Name</label>
+                <input type="text" id="workoutName" placeholder="Morning Workout" required>
+
+                <label>Workout Type</label>
+                <select id="workoutType">
+                <option>Strength</option>
+                <option>Cardio</option>
+                <option>Running</option>
+                <option>Cycling</option>
+                <option>Yoga</option>
+                <option>Sports</option>
+                <option>Other</option>
+            </select>
+
+                <label>Date</label>
+                <input type="date" id="workoutDate" required>
+
+                <label>Duration (Minutes)</label>
+                <input type="number" id="workoutDuration" min="1" max="600" required>
+
+                <label>Calories Burned</label>
+                <input type="number" id="workoutCalories" min="0" max="5000">
+
+                <label>How did it feel?</label>
+                <select id="workoutMood">
+                <option>Great</option>
+                <option>Good</option>
+                <option>Okay</option>
+                <option>Tough</option>
+            </select>
+
+                <button type="submit">Save Workout</button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Goal Form -->
+
+    <div class="modal" id="goalModal">
+        <div class="modal-content">
+
+            <span class="close" id="closeGoal">&times;</span>
+
+            <h2>Set Weekly Goal</h2>
+
+            <form id="goalForm">
+                <label>Number of Workouts</label>
+                <input type="number" id="goalInput" min="1" max="21" required>
+
+                <button type="submit">Update Goal</button>
+            </form>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
